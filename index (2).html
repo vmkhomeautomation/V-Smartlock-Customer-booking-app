@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vsmartlock Home Automation Technology | Smart Lock Catalog & Installation Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow">V</div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Vsmartlock Home Automation Technology</h1>
+          <p class="text-xs text-slate-300">DTI &amp; BIR Registered &bull; Professional Supply &amp; Installation Services</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://wa.me/639764827830" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          WhatsApp / Viber: 0976-482-7830
+        </a>
+        <a href="mailto:sales.vsmarthomeautomation@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 transition">
+          sales.vsmarthomeautomation@gmail.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-8 px-4 border-b border-slate-700">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="inline-block px-3 py-1 mb-2 text-xs font-bold uppercase tracking-wider bg-amber-500 text-slate-950 rounded-full">Official LOOCK &amp; EZVIZ Catalog</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">All-In Smart Lock Packages (With Professional Installation)</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+          Piliin ang tamang smart lock para sa iyong condo (SMDC, DMCI, Avida, Megaworld), bahay, opisina, glass door, o outdoor gate. Lahat ng presyo ay <strong>With Installation</strong> na.
+        </p>
+      </div>
+      <div class="w-full md:w-80">
+        <input id="searchInput" type="text" placeholder="Hanapin ang modelo (hal. S-11, F-07, EZVIZ)..."
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-600 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter Tabs -->
+  <div class="sticky top-[73px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Main Product Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <p class="text-sm text-slate-600">Ipinapakita ang <span id="resultCount" class="font-bold text-slate-900">0</span> na modelo</p>
+      <select id="sortSelect" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <option value="default">Default Order</option>
+        <option value="price-asc">Presyo: Mababa hanggang Mataas</option>
+        <option value="price-desc">Presyo: Mataas hanggang Mababa</option>
+      </select>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Product Detail & Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+        <div>
+          <span id="modalCategory" class="text-xs uppercase tracking-wider text-amber-400 font-bold">Category</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold">Model Name</h3>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Product Preview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 aspect-[4/3] flex items-center justify-center">
+            <img id="modalImage" src="" alt="" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <p id="modalSubtitle" class="text-sm font-medium text-slate-500"></p>
+            <div class="mt-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">With Installation Package</span>
+              <p id="modalPrice" class="mt-1 text-3xl font-extrabold text-slate-900"></p>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-bold uppercase text-slate-500 mb-2">Included Features:</p>
+              <div id="modalFeatures" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+          <h4 class="font-bold text-slate-900 border-b pb-2">Customer Installation Booking Details</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="custName" required placeholder="Juan Dela Cruz" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (Viber / WhatsApp) *</label>
+              <input type="tel" id="custPhone" required placeholder="09XX-XXX-XXXX" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Complete Installation Address (Condo / Subdivision / City) *</label>
+            <input type="text" id="custAddress" required placeholder="Unit/Tower, Bldg Name, Barangay, City" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Door Type *</label>
+              <select id="doorType" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                <option>Wooden Door (New Install)</option>
+                <option>Wooden Door (Replacement / Rectification)</option>
+                <option>Steel / Main Security Door</option>
+                <option>Frameless Glass Door</option>
+                <option>Aluminum Sliding / Swing Door</option>
+                <option>Outdoor Metal Gate</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Date *</label>
+              <input type="date" id="installDate" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity *</label>
+              <input type="number" id="qty" min="1" value="1" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Additional Notes / Door Thickness (Optional)</label>
+            <textarea id="custNotes" rows="2" placeholder="Hal. May existing deadbolt, 45mm door thickness, morning schedule..." class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Send Booking Notification Via *</label>
+            <select id="notifyChannel" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <option value="whatsapp">WhatsApp (0976-482-7830) — Instant Chat</option>
+              <option value="viber">Viber (0976-482-7830) — Instant Chat</option>
+              <option value="email">Email (sales.vsmarthomeautomation@gmail.com)</option>
+            </select>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-end">
+            <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition">Confirm &amp; Send Booking</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast / Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl p-6 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-bold">&#10003;</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Booking Ready to Send!</h3>
+      <p class="text-sm text-slate-600" id="confirmSummary"></p>
+
+      <div class="space-y-2 pt-1">
+        <a id="btnSendWhatsApp" href="#" target="_blank" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          Send via WhatsApp (0976-482-7830)
+        </a>
+        <a id="btnSendViber" href="#" target="_blank" class="block w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow transition">
+          Send via Viber (0976-482-7830)
+        </a>
+        <a id="btnSendEmail" href="#" class="block w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition">
+          Send via Email (sales.vsmarthomeautomation@gmail.com)
+        </a>
+        <button type="button" onclick="copyBookingText()" id="btnCopyDetails" class="block w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs border border-slate-300 transition">
+          Copy Booking Details
+        </button>
+      </div>
+
+      <button onclick="document.getElementById('confirmModal').classList.add('hidden')" class="w-full py-2 rounded-xl text-slate-500 font-semibold text-xs hover:text-slate-800">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="text-white font-bold text-sm">Vsmartlock Home Automation Technology</p>
+        <p class="mt-1">DTI &amp; BIR Registered &bull; Smart Lock Supply, Door Rectification &amp; Installation Services</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-slate-300">
+        <a href="https://wa.me/639764827830" target="_blank" class="hover:text-amber-400">WhatsApp / Viber: <strong>0976-482-7830</strong></a>
+        <span class="hidden sm:inline">&bull;</span>
+        <a href="mailto:sales.vsmarthomeautomation@gmail.com" class="hover:text-amber-400">Email: <strong>sales.vsmarthomeautomation@gmail.com</strong></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+  {
+    "id": "prod-01",
+    "name": "LOOCK S-11",
+    "subtitle": "SMDC Approved Series",
+    "category": "SMDC / Condo Approved",
+    "price": 5499,
+    "image": "1000067054_2.png",
+    "features": [
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "Moisture-Proof"
+    ]
+  },
+  {
+    "id": "prod-02",
+    "name": "LOOCK S-12",
+    "subtitle": "SMDC Approved Series",
+    "category": "SMDC / Condo Approved",
+    "price": 5999,
+    "image": "1000067055_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "Moisture-Proof"
+    ]
+  },
+  {
+    "id": "prod-03",
+    "name": "LOOCK S-10",
+    "subtitle": "Hotel Smart Lock",
+    "category": "Hotel & Commercial",
+    "price": 5999,
+    "image": "1000067057_2.png",
+    "features": [
+      "RFID Card",
+      "TTLock / TTHotel App",
+      "Moisture-Proof",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-04",
+    "name": "LOOCK B-11",
+    "subtitle": "Lever Smart Lock",
+    "category": "Lever & Deadbolt",
+    "price": 4499,
+    "image": "1000067056_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-05",
+    "name": "LOOCK B-02",
+    "subtitle": "Lever Smart Lock",
+    "category": "Lever & Deadbolt",
+    "price": 4999,
+    "image": "1000067058_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-06",
+    "name": "LOOCK B-02 Frosted",
+    "subtitle": "Frosted Series",
+    "category": "Lever & Deadbolt",
+    "price": 4999,
+    "image": "1000067059_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-07",
+    "name": "LOOCK B-03",
+    "subtitle": "Handle Smart Lock",
+    "category": "Lever & Deadbolt",
+    "price": 0,
+    "image": "1000067060_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-08",
+    "name": "LOOCK A-01 (Black)",
+    "subtitle": "Deadbolt Type",
+    "category": "Lever & Deadbolt",
+    "price": 5499,
+    "image": "1000067061_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-09",
+    "name": "LOOCK A-01 (Silver)",
+    "subtitle": "Deadbolt Type",
+    "category": "Lever & Deadbolt",
+    "price": 5499,
+    "image": "1000067062.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-10",
+    "name": "LOOCK A-01 (Silver V2)",
+    "subtitle": "Deadbolt Type",
+    "category": "Lever & Deadbolt",
+    "price": 5499,
+    "image": "1000067063_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-11",
+    "name": "LOOCK A-11",
+    "subtitle": "Avida & Megaworld",
+    "category": "SMDC / Condo Approved",
+    "price": 5999,
+    "image": "1000067064_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-12",
+    "name": "LOOCK A-11 CNC",
+    "subtitle": "CNC Engraving",
+    "category": "SMDC / Condo Approved",
+    "price": 5999,
+    "image": "1000067065_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-13",
+    "name": "LOOCK A-10",
+    "subtitle": "Single Latch Type",
+    "category": "Lever & Deadbolt",
+    "price": 6499,
+    "image": "1000067066_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-14",
+    "name": "LOOCK A-04",
+    "subtitle": "Frosted Series",
+    "category": "Lever & Deadbolt",
+    "price": 5499,
+    "image": "1000067067_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock / Tuya App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-15",
+    "name": "LOOCK A-05",
+    "subtitle": "Lever Smart Lock",
+    "category": "Lever & Deadbolt",
+    "price": 4999,
+    "image": "1000067068_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-16",
+    "name": "LOOCK A-12 Blue Gem",
+    "subtitle": "Blue Gem Series",
+    "category": "Lever & Deadbolt",
+    "price": 5999,
+    "image": "1000067069_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Sunproof & Moisture-Proof",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-17",
+    "name": "LOOCK A-12 Blue Gem (WiFi)",
+    "subtitle": "Blue Gem Series (Tuya WiFi)",
+    "category": "Lever & Deadbolt",
+    "price": 6499,
+    "image": "1000067070_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya WiFi App",
+      "Emergency Power",
+      "Sunproof & Moisture-Proof",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-18",
+    "name": "LOOCK A-02",
+    "subtitle": "IP65 Waterproof",
+    "category": "Lever & Deadbolt",
+    "price": 5999,
+    "image": "1000067071_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Mechanical Key",
+      "Waterproof IP65"
+    ]
+  },
+  {
+    "id": "prod-19",
+    "name": "LOOCK DB2",
+    "subtitle": "Video Intercom Doorbell",
+    "category": "Accessories & Safe",
+    "price": 0,
+    "image": "1000067072_2.png",
+    "features": [
+      "Built-in Doorbell",
+      "TTLock App",
+      "Human Motion Detection",
+      "Two-Way Intercom",
+      "Active Monitoring",
+      "Bluetooth Gateway"
+    ]
+  },
+  {
+    "id": "prod-20",
+    "name": "LOOCK G-01",
+    "subtitle": "Glass Door Lock",
+    "category": "Glass & Magnetic",
+    "price": 5499,
+    "image": "1000067073_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-21",
+    "name": "LOOCK G-01 Frosted",
+    "subtitle": "Frosted Glass Door Lock",
+    "category": "Glass & Magnetic",
+    "price": 5999,
+    "image": "1000067074_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell"
+    ]
+  },
+  {
+    "id": "prod-22",
+    "name": "LOOCK G-02",
+    "subtitle": "Glass Door Lock (Face ID)",
+    "category": "Glass & Magnetic",
+    "price": 6499,
+    "image": "1000067075_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power"
+    ]
+  },
+  {
+    "id": "prod-23",
+    "name": "LOOCK G-11",
+    "subtitle": "CNC Glass Door Lock",
+    "category": "Glass & Magnetic",
+    "price": 5999,
+    "image": "1000067076_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell"
+    ]
+  },
+  {
+    "id": "prod-24",
+    "name": "LOOCK G-01A",
+    "subtitle": "Magnetic Lock",
+    "category": "Glass & Magnetic",
+    "price": 11999,
+    "image": "1000067077_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell"
+    ]
+  },
+  {
+    "id": "prod-25",
+    "name": "LOOCK G-01B (Silver)",
+    "subtitle": "Magnetic Lock (Face ID)",
+    "category": "Glass & Magnetic",
+    "price": 11999,
+    "image": "1000067078_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-26",
+    "name": "LOOCK G-01B (Black)",
+    "subtitle": "Magnetic Lock (Face ID)",
+    "category": "Glass & Magnetic",
+    "price": 12999,
+    "image": "1000067079_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell"
+    ]
+  },
+  {
+    "id": "prod-27",
+    "name": "LOOCK SC-01",
+    "subtitle": "Cabinet Smart Lock",
+    "category": "Accessories & Safe",
+    "price": 0,
+    "image": "1000067080_2.png",
+    "features": [
+      "Password",
+      "RFID Card",
+      "Emergency Power",
+      "Temp Passcode",
+      "TTLock App"
+    ]
+  },
+  {
+    "id": "prod-28",
+    "name": "LOOCK G-29",
+    "subtitle": "Premium Ball Lock",
+    "category": "Lever & Deadbolt",
+    "price": 0,
+    "image": "1000067081_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "Mechanical Key",
+      "Tuya App",
+      "Temp Passcode",
+      "Emergency Power"
+    ]
+  },
+  {
+    "id": "prod-29",
+    "name": "LOOCK G-06A",
+    "subtitle": "Sliding / Swing Door",
+    "category": "Sliding & Outgate",
+    "price": 7499,
+    "image": "1000067082_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Moisture-Proof",
+      "Temp Passcode",
+      "Waterproof",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-30",
+    "name": "LOOCK G-06B",
+    "subtitle": "Sliding / Swing Door",
+    "category": "Sliding & Outgate",
+    "price": 7499,
+    "image": "1000067083_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Moisture-Proof",
+      "Temp Passcode",
+      "Waterproof",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-31",
+    "name": "LOOCK G-07A",
+    "subtitle": "Sliding / Swing Door",
+    "category": "Sliding & Outgate",
+    "price": 6999,
+    "image": "1000067084_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "Waterproof",
+      "Sunproof",
+      "Moisture-Proof"
+    ]
+  },
+  {
+    "id": "prod-32",
+    "name": "LOOCK G-07B",
+    "subtitle": "Sliding / Swing Door",
+    "category": "Sliding & Outgate",
+    "price": 6999,
+    "image": "1000067085_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "Waterproof",
+      "Sunproof",
+      "Moisture-Proof"
+    ]
+  },
+  {
+    "id": "prod-33",
+    "name": "LOOCK G-26",
+    "subtitle": "Frosted Sliding / Swing (Face ID)",
+    "category": "Sliding & Outgate",
+    "price": 12999,
+    "image": "1000067086_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-34",
+    "name": "LOOCK G-04",
+    "subtitle": "Outgate Series (IP66)",
+    "category": "Sliding & Outgate",
+    "price": 6999,
+    "image": "1000067087_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock / Tuya App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-35",
+    "name": "LOOCK G-04C",
+    "subtitle": "Outgate Two-Way Auth (IP66)",
+    "category": "Sliding & Outgate",
+    "price": 8499,
+    "image": "1000067088_2.png",
+    "features": [
+      "Two-Way Auth",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock / Tuya App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-36",
+    "name": "LOOCK G-24B",
+    "subtitle": "Outgate Series (Face ID)",
+    "category": "Sliding & Outgate",
+    "price": 8499,
+    "image": "1000067089_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof IP54"
+    ]
+  },
+  {
+    "id": "prod-37",
+    "name": "LOOCK G-34A",
+    "subtitle": "Outgate Series (IP66)",
+    "category": "Sliding & Outgate",
+    "price": 7499,
+    "image": "1000067090_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya / TTLock App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-38",
+    "name": "LOOCK G-34C",
+    "subtitle": "Outgate Series (IP66)",
+    "category": "Sliding & Outgate",
+    "price": 8999,
+    "image": "1000067091_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya / TTLock App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-39",
+    "name": "LOOCK G-28",
+    "subtitle": "Smart Padlock",
+    "category": "Accessories & Safe",
+    "price": 0,
+    "image": "1000067092_2.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Temp Passcode",
+      "Waterproof"
+    ]
+  },
+  {
+    "id": "prod-40",
+    "name": "LOOCK F-11",
+    "subtitle": "Flagship Push-Pull (Palm Vein)",
+    "category": "Flagship Push-Pull",
+    "price": 7999,
+    "image": "1000067093_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-41",
+    "name": "LOOCK F-20",
+    "subtitle": "Flagship Push-Pull (Palm Vein)",
+    "category": "Flagship Push-Pull",
+    "price": 8999,
+    "image": "1000067094_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-42",
+    "name": "LOOCK F-21",
+    "subtitle": "Frosted Push-Pull (Palm Vein)",
+    "category": "Flagship Push-Pull",
+    "price": 8999,
+    "image": "1000067095_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "TTLock App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-43",
+    "name": "LOOCK F-12",
+    "subtitle": "Flagship Push-Pull (Palm Vein)",
+    "category": "Flagship Push-Pull",
+    "price": 8999,
+    "image": "1000067096_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-44",
+    "name": "LOOCK F-03",
+    "subtitle": "Waterproof Push-Pull (IP65)",
+    "category": "Flagship Push-Pull",
+    "price": 9999,
+    "image": "1000067097_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode",
+      "Waterproof IP65"
+    ]
+  },
+  {
+    "id": "prod-45",
+    "name": "LOOCK F-05",
+    "subtitle": "Flagship Push-Pull (Palm Vein)",
+    "category": "Flagship Push-Pull",
+    "price": 8499,
+    "image": "1000067098_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-46",
+    "name": "LOOCK F-04 (V1)",
+    "subtitle": "CNC Engraving Flagship",
+    "category": "Flagship Push-Pull",
+    "price": 11499,
+    "image": "1000067099_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-47",
+    "name": "LOOCK F-04 (V2)",
+    "subtitle": "CNC Engraving Flagship",
+    "category": "Flagship Push-Pull",
+    "price": 11999,
+    "image": "1000067100_2.png",
+    "features": [
+      "Palm Vein Unlock",
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-48",
+    "name": "LOOCK F-06",
+    "subtitle": "IP66 Waterproof Flagship",
+    "category": "Flagship Push-Pull",
+    "price": 12999,
+    "image": "1000067101_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-49",
+    "name": "LOOCK F-07",
+    "subtitle": "Luxury Smart Lock (IP66)",
+    "category": "Flagship Push-Pull",
+    "price": 15999,
+    "image": "1000067102_2.png",
+    "features": [
+      "Facial Recognition",
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Waterproof IP66",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-50",
+    "name": "LOOCK SB-45",
+    "subtitle": "Smart Safe Box",
+    "category": "Accessories & Safe",
+    "price": 0,
+    "image": "1000067103.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "Mechanical Key",
+      "Tuya App",
+      "Emergency Power"
+    ]
+  },
+  {
+    "id": "prod-51",
+    "name": "EZVIZ DL03 PRO",
+    "subtitle": "Smart Rim Lock (WiFi)",
+    "category": "EZVIZ Series",
+    "price": 9999,
+    "image": "1000067110.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "EZVIZ App",
+      "Emergency Power",
+      "2.4GHz Wi-Fi",
+      "Doorbell"
+    ]
+  },
+  {
+    "id": "prod-52",
+    "name": "EZVIZ DL04 PRO",
+    "subtitle": "Deadbolt Lock",
+    "category": "EZVIZ Series",
+    "price": 9999,
+    "image": "1000067111.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "EZVIZ App",
+      "Emergency Power",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-53",
+    "name": "EZVIZ DL05",
+    "subtitle": "Fingerprint Lock (IP65)",
+    "category": "EZVIZ Series",
+    "price": 9999,
+    "image": "1000067112.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Temp Passcode",
+      "EZVIZ App",
+      "Emergency Power",
+      "IP65 Waterproof",
+      "Mechanical Key"
+    ]
+  },
+  {
+    "id": "prod-54",
+    "name": "EZVIZ DL06",
+    "subtitle": "Sliding / Swing (IP55)",
+    "category": "EZVIZ Series",
+    "price": 10499,
+    "image": "1000067114.png",
+    "features": [
+      "Fingerprint",
+      "Password",
+      "RFID Card",
+      "Mechanical Key",
+      "EZVIZ App",
+      "Emergency Power",
+      "Doorbell",
+      "Temp Passcode",
+      "IP55 Waterproof",
+      "Sunproof"
+    ]
+  },
+  {
+    "id": "prod-55",
+    "name": "EZVIZ DL50FVS",
+    "subtitle": "Face Recognition Lock",
+    "category": "EZVIZ Series",
+    "price": 19999,
+    "image": "1000067115.png",
+    "features": [
+      "Facial Recognition",
+      "IR Night Vision",
+      "Fingerprint",
+      "Password",
+      "Mechanical Key",
+      "EZVIZ App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode"
+    ]
+  },
+  {
+    "id": "prod-56",
+    "name": "EZVIZ DL50FVX",
+    "subtitle": "Dual-Cam Face Recognition",
+    "category": "EZVIZ Series",
+    "price": 29999,
+    "image": "1000067116.png",
+    "features": [
+      "Dual-Cam Facial Recognition",
+      "Palm Vein Unlock",
+      "Built-in Memory Card",
+      "Fingerprint",
+      "Password",
+      "Mechanical Key",
+      "Bottom Camera",
+      "EZVIZ App",
+      "Emergency Power",
+      "Doorbell",
+      "Active Intercom",
+      "Active Monitoring",
+      "Temp Passcode",
+      "IR Night Vision"
+    ]
+  }
+];
+
+    let selectedCategory = "All";
+    let selectedProduct = null;
+
+    const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+
+    function formatPrice(price) {
+      if (!price || price <= 0) return "Inquire for Installation Quote";
+      return "₱" + price.toLocaleString("en-PH");
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => {
+        const active = cat === selectedCategory;
+        return `<button onclick="setCategory('${cat}')" class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-slate-900 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${cat}</button>`;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.subtitle.toLowerCase().includes(query) || p.features.some(f => f.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      if (sort === "price-asc") {
+        filtered.sort((a, b) => (a.price || 999999) - (b.price || 999999));
+      } else if (sort === "price-desc") {
+        filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+      }
+
+      document.getElementById("resultCount").textContent = filtered.length;
+
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" onclick="openModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23f1f5f9%22/><rect x=%22165%22 y=%2250%22 width=%2270%22 height=%22200%22 rx=%2212%22 fill=%22%231e293b%22/><circle cx=%22200%22 cy=%2295%22 r=%2214%22 fill=%22%2338bdf8%22/><text x=%22200%22 y=%22278%22 font-family=%22sans-serif%22 font-size=%2214%22 font-weight=%22bold%22 fill=%22%23475569%22 text-anchor=%22middle%22>${encodeURIComponent(p.name)}</text></svg>';"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[11px] font-bold backdrop-blur-sm">${p.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">${p.name}</h3>
+                  <p class="text-xs font-medium text-slate-500">${p.subtitle}</p>
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1">
+                ${p.features.slice(0, 5).map(f => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${f}</span>`).join("")}
+                ${p.features.length > 5 ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">+${p.features.length - 5} more</span>` : ""}
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">With Installation</span>
+                <span class="text-xl font-extrabold text-slate-900">${formatPrice(p.price)}</span>
+              </div>
+              <button onclick="openModal('${p.id}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-sm transition">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      selectedProduct = PRODUCTS.find(p => p.id === id);
+      if (!selectedProduct) return;
+
+      document.getElementById("modalCategory").textContent = selectedProduct.category;
+      document.getElementById("modalTitle").textContent = selectedProduct.name;
+      document.getElementById("modalSubtitle").textContent = selectedProduct.subtitle;
+      document.getElementById("modalImage").src = selectedProduct.image;
+      document.getElementById("modalPrice").textContent = formatPrice(selectedProduct.price);
+      document.getElementById("modalFeatures").innerHTML = selectedProduct.features.map(f =>
+        `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">${f}</span>`
+      ).join("");
+
+      document.getElementById("bookingModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+    }
+
+    let lastBookingMessage = "";
+
+    function copyBookingText() {
+      if (!lastBookingMessage) return;
+      navigator.clipboard.writeText(lastBookingMessage).then(() => {
+        const btn = document.getElementById("btnCopyDetails");
+        btn.textContent = "Copied! Ready to Paste";
+        setTimeout(() => { btn.textContent = "Copy Booking Details"; }, 2500);
+      });
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const doorType = document.getElementById("doorType").value;
+      const date = document.getElementById("installDate").value;
+      const qty = parseInt(document.getElementById("qty").value, 10) || 1;
+      const notes = document.getElementById("custNotes").value.trim();
+      const channel = document.getElementById("notifyChannel").value;
+
+      const total = selectedProduct.price > 0 ? "₱" + (selectedProduct.price * qty).toLocaleString("en-PH") : "For Quotation";
+      const bookingId = "BK-" + Date.now().toString().slice(-6);
+
+      const bookingRecord = {
+        id: bookingId,
+        model: selectedProduct.name,
+        unitPriceWithInstall: selectedProduct.price,
+        qty,
+        total,
+        name,
+        phone,
+        address,
+        doorType,
+        date,
+        notes,
+        createdAt: new Date().toISOString()
+      };
+
+      const existing = JSON.parse(localStorage.getItem("vsmartlock_bookings") || "[]");
+      existing.push(bookingRecord);
+      localStorage.setItem("vsmartlock_bookings", JSON.stringify(existing));
+
+      lastBookingMessage =
+        `NEW SMART LOCK INSTALLATION BOOKING (${bookingId})\n` +
+        `----------------------------------------\n` +
+        `Model: ${selectedProduct.name}\n` +
+        `Quantity: ${qty} unit(s)\n` +
+        `Package Price (With Installation): ${total}\n` +
+        `Customer Name: ${name}\n` +
+        `Contact Number: ${phone}\n` +
+        `Installation Address: ${address}\n` +
+        `Door Type: ${doorType}\n` +
+        `Preferred Schedule: ${date}\n` +
+        `Notes: ${notes || "None"}`;
+
+      const encodedMsg = encodeURIComponent(lastBookingMessage);
+      const encodedSubject = encodeURIComponent(`Smart Lock Installation Booking [${bookingId}] - ${selectedProduct.name} (${name})`);
+
+      const waUrl = `https://wa.me/639764827830?text=${encodedMsg}`;
+      const viberUrl = `viber://chat?number=%2B639764827830`;
+      const mailtoUrl = `mailto:sales.vsmarthomeautomation@gmail.com?subject=${encodedSubject}&body=${encodedMsg}`;
+
+      document.getElementById("btnSendWhatsApp").href = waUrl;
+      document.getElementById("btnSendViber").href = viberUrl;
+      document.getElementById("btnSendEmail").href = mailtoUrl;
+
+      document.getElementById("confirmSummary").innerHTML =
+        `Salamat, <strong>${name}</strong>! Handa na ang booking details mo para sa <strong>${qty}x ${selectedProduct.name}</strong> (<strong>${total}</strong>) sa <strong>${date}</strong>.`;
+
+      closeModal();
+      document.getElementById("bookingForm").reset();
+      document.getElementById("confirmModal").classList.remove("hidden");
+
+      // Automatically trigger the customer's chosen channel
+      if (channel === "whatsapp") {
+        window.open(waUrl, "_blank");
+      } else if (channel === "email") {
+        window.location.href = mailtoUrl;
+      } else if (channel === "viber") {
+        navigator.clipboard?.writeText(lastBookingMessage);
+        window.location.href = viberUrl;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+
+    renderTabs();
+    renderProducts();
+  </script>
+</body>
+</html>
